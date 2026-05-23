@@ -1,0 +1,25 @@
+<div class="container">
+  <div class="header">
+    <h1>Book Library</h1>
+    <div class="main-actions">
+      <button (click)="openBookForm()" mat-button>Create a new book</button>
+      <button (click)="openAuthorManagementDialog()" mat-button>Authors</button>
+    </div>
+  </div>
+  @if (isLoading()) {
+    <div class="spinner-container">
+      <mat-spinner/>
+    </div>
+  } @else if (error()) {
+    <p class="error">{{ error() }}</p>
+  } @else {
+    <app-book-table [booksList]="booksList()" (editBook)="openBookForm($event)" (deleteBook)="openDeleteConfirmDialog($event)"></app-book-table>
+    <mat-paginator
+      [length]="totalElements()"
+      [pageSize]="pageSize()"
+      [pageIndex]="pageIndex()"
+      [pageSizeOptions]="[5, 10, 25]"
+      (page)="onPageChange($event)"
+    />
+  }
+</div>
